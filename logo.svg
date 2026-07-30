@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 160" width="100%" height="100%">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Montserrat:wght@300;400&amp;display=swap');
+      
+      .brand-title {
+        font-family: 'Cinzel', 'Times New Roman', serif;
+        font-size: 26px;
+        font-weight: 600;
+        fill: #0d7a5f;
+        letter-spacing: 1.5px;
+      }
+      
+      .brand-subtitle {
+        font-family: 'Montserrat', 'Helvetica Neue', sans-serif;
+        font-size: 11px;
+        font-weight: 400;
+        fill: #0d7a5f;
+        letter-spacing: 9px;
+        opacity: 0.9;
+      }
+      
+      .icon-shape {
+        fill: none;
+        stroke: #0d7a5f;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    </style>
+  </defs>
+
+  <!-- GRUPO DO ÍCONE (Lado Esquerdo) -->
+  <g transform="translate(15, 0)">
+    <!-- Moldura Geométrica / Brasão Minimalista -->
+    <path class="icon-shape" stroke-width="3" d="M 80,25 L 125,50 L 125,105 L 80,130 L 35,105 L 35,50 Z" />
+    
+    <!-- Monograma D + B Solido e Elegante -->
+    <!-- Letra D (Esquerda/Base) -->
+    <path class="icon-shape" stroke-width="4" d="M 62,52 L 62,104 M 62,52 L 78,52 C 92,52 92,104 78,104 L 62,104" />
+    
+    <!-- Letra B (Integrada) -->
+    <path class="icon-shape" stroke-width="3.5" d="M 78,52 L 88,52 C 98,52 98,78 88,78 L 62,78 M 88,78 C 100,78 100,104 88,104 L 78,104" />
+    
+    <!-- Detalhe Estrutural Interno -->
+    <line class="icon-shape" stroke-width="2" x1="80" y1="33" x2="80" y2="43" />
+    <line class="icon-shape" stroke-width="2" x1="80" y1="113" x2="80" y2="123" />
+  </g>
+
+  <!-- Linha Divisória Sutil -->
+  <line x1="165" y1="40" x2="165" y2="115" stroke="#0d7a5f" stroke-width="1.5" opacity="0.3" />
+
+  <!-- GRUPO DO TEXTO (Lado Direito) -->
+  <g transform="translate(190, 0)">
+    <!-- Nome Principal -->
+    <text x="0" y="72" class="brand-title">DANIEL BITTENCOURT</text>
+    
+    <!-- Subtítulo "WEALTH" -->
+    <text x="2" y="102" class="brand-subtitle">WEALTH</text>
+  </g>
+</svg>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daniel Bittencourt Wealth — CIO Independente</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --emerald:#0d7a5f;
+    --emerald-deep:#07362a;
+    --emerald-ink:#082a20;
+    --ink:#0a1410;
+    --paper:#f3ede0;
+    --paper-dim:#e9e0ce;
+    --copper:#d98e4a;
+    --copper-deep:#b56f34;
+    --mist: rgba(243,237,224,.08);
+    --mist-strong: rgba(243,237,224,.16);
+  }
+  *{ -webkit-font-smoothing:antialiased; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--emerald);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+  }
+  .font-display{ font-family:'Newsreader', serif; }
+  .font-caps{ font-family:'Cinzel', serif; letter-spacing:.14em; }
+  .font-mono{ font-family:'IBM Plex Mono', monospace; }
+
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    opacity:.05; mix-blend-mode:overlay;
+  }
+
+  .hairline{ background:var(--mist); }
+  .hairline-strong{ background:var(--mist-strong); }
+
+  .btn-primary{
+    background:var(--copper);
+    color:var(--ink);
+    transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s cubic-bezier(.22,1,.36,1), background .35s cubic-bezier(.22,1,.36,1);
+    box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 12px 24px -12px rgba(217,142,74,.55);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); background:#e39c5c; box-shadow:0 1px 0 rgba(255,255,255,.3) inset, 0 18px 30px -12px rgba(217,142,74,.7); }
+  .btn-primary:active{ transform:translateY(0); }
+  .btn-primary:focus-visible{ outline:2px solid var(--paper); outline-offset:3px; }
+
+  .btn-ghost{
+    border:1px solid var(--mist-strong);
+    color:var(--paper);
+    transition:transform .35s cubic-bezier(.22,1,.36,1), border-color .35s cubic-bezier(.22,1,.36,1), background .35s cubic-bezier(.22,1,.36,1);
+  }
+  .btn-ghost:hover{ border-color:var(--copper); background:rgba(217,142,74,.08); transform:translateY(-2px); }
+  .btn-ghost:focus-visible{ outline:2px solid var(--copper); outline-offset:3px; }
+
+  .card-paper{
+    background:var(--paper);
+    color:var(--ink);
+    box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 30px 60px -30px rgba(4,20,14,.55);
+  }
+
+  .card-elevated{
+    background:linear-gradient(180deg, rgba(243,237,224,.06), rgba(243,237,224,.02));
+    border:1px solid var(--mist);
+    transition:transform .4s cubic-bezier(.22,1,.36,1), border-color .4s cubic-bezier(.22,1,.36,1), box-shadow .4s cubic-bezier(.22,1,.36,1);
+  }
+  .card-elevated:hover{
+    transform:translateY(-4px);
+    border-color:rgba(217,142,74,.45);
+    box-shadow:0 30px 50px -28px rgba(0,0,0,.5);
+  }
+
+  .nav-link{ position:relative; }
+  .nav-link::after{
+    content:''; position:absolute; left:0; right:0; bottom:-4px; height:1px;
+    background:var(--copper); transform:scaleX(0); transform-origin:left;
+    transition:transform .35s cubic-bezier(.22,1,.36,1);
+  }
+  .nav-link:hover::after, .nav-link:focus-visible::after{ transform:scaleX(1); }
+  .nav-link:focus-visible{ outline:2px solid var(--copper); outline-offset:4px; }
+
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  .num-mark{
+    font-family:'Cinzel', serif;
+    font-weight:600;
+    color:transparent;
+    -webkit-text-stroke: 1px rgba(243,237,224,.35);
+  }
+
+  #beams-canvas{ filter:blur(7px); }
+  .pulse-overlay{
+    background:rgba(7,54,42,.55);
+    backdrop-filter:blur(46px);
+    opacity:.06;
+    animation:pulse-op 10s ease-in-out infinite;
+  }
+  @keyframes pulse-op{
+    0%,100%{ opacity:.05; }
+    50%{ opacity:.16; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .reveal{ opacity:1; transform:none; transition:none; }
+    .btn-primary, .btn-ghost, .card-elevated{ transition:none; }
+  }
+</style>
+</head>
+<body class="relative">
+
+<svg class="grain"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+
+<!-- HEADER -->
+<header class="fixed top-0 left-0 right-0 z-40 backdrop-blur-md" style="background:rgba(7,54,42,.72); border-bottom:1px solid var(--mist);">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3" aria-label="Daniel Bittencourt Wealth">
+      <img src="logo.svg" alt="Daniel Bittencourt Wealth" class="h-9 md:h-10 w-auto" style="filter: brightness(0) saturate(100%) invert(93%) sepia(9%) saturate(422%) hue-rotate(6deg) brightness(96%) contrast(92%);">
+    </a>
+    <nav class="hidden lg:flex items-center gap-9 font-caps text-[11px] text-[color:var(--paper)]/85">
+      <a href="#metodologia" class="nav-link">Metodologia</a>
+      <a href="#especialidades" class="nav-link">Especialidades</a>
+      <a href="#diferencial" class="nav-link">Diferencial</a>
+      <a href="#sobre" class="nav-link">Sobre</a>
+    </nav>
+    <a href="#contato" class="btn-primary hidden md:inline-flex items-center px-5 py-2.5 rounded-sm font-caps text-[11px]">Agendar Conversa</a>
+    <a href="#contato" class="btn-ghost md:hidden inline-flex items-center px-4 py-2 rounded-sm font-caps text-[10px]">Contato</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="top" class="relative overflow-hidden pt-40 pb-24 md:pt-48 md:pb-32">
+  <canvas id="beams-canvas" class="absolute inset-0 w-full h-full" aria-hidden="true"></canvas>
+  <div aria-hidden="true" class="absolute inset-0 pulse-overlay"></div>
+
+  <div class="relative max-w-3xl mx-auto px-6 md:px-10 flex flex-col items-center text-center">
+    <div class="reveal" id="hero-copy">
+      <p class="font-caps text-[11px] text-[color:var(--copper)] mb-6">CIO Independente &nbsp;·&nbsp; Fee-Based</p>
+      <h1 class="font-display italic text-[2.4rem] leading-[1.12] md:text-[3.4rem] md:leading-[1.1] tracking-[-0.01em] text-[color:var(--paper)]">
+        Um Chief Investment Officer isento — não um vendedor de produtos financeiros.
+      </h1>
+      <p class="mt-7 text-[15px] md:text-[16px] leading-[1.75] text-[color:var(--paper)]/78 mx-auto max-w-lg">
+        Daniel Bittencourt aplica rigor quantitativo institucional e alinhamento 100% fee-based para transformar a complexidade do mercado em governança patrimonial de alto nível — sem recomendar um único produto comissionado.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <a href="#contato" class="btn-primary inline-flex items-center px-7 py-3.5 rounded-sm font-caps text-[11px]">Agendar Conversa Reservada</a>
+        <a href="#metodologia" class="btn-ghost inline-flex items-center px-7 py-3.5 rounded-sm font-caps text-[11px]">Ver Metodologia</a>
+      </div>
+      <p class="mt-8 font-mono text-[11px] tracking-wide text-[color:var(--paper)]/50">Daniel Bittencourt Silva &nbsp;—&nbsp; MSc, CFP®</p>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES STRIP -->
+<section class="relative border-y" style="border-color:var(--mist);">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 py-7 flex flex-wrap items-center justify-center gap-x-12 gap-y-4">
+    <span class="font-caps text-[11px] text-[color:var(--paper)]/70">Isenção</span>
+    <span class="hidden sm:block w-1 h-1 rounded-full" style="background:var(--copper);"></span>
+    <span class="font-caps text-[11px] text-[color:var(--paper)]/70">Rigor Técnico</span>
+    <span class="hidden sm:block w-1 h-1 rounded-full" style="background:var(--copper);"></span>
+    <span class="font-caps text-[11px] text-[color:var(--paper)]/70">Transparência</span>
+    <span class="hidden sm:block w-1 h-1 rounded-full" style="background:var(--copper);"></span>
+    <span class="font-caps text-[11px] text-[color:var(--paper)]/70">Sigilo</span>
+  </div>
+</section>
+
+<!-- METODOLOGIA -->
+<section id="metodologia" class="relative py-24 md:py-32">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+    <div class="reveal max-w-2xl mb-16">
+      <p class="font-caps text-[11px] text-[color:var(--copper)] mb-4">Metodologia</p>
+      <h2 class="font-display italic text-[1.9rem] md:text-[2.6rem] leading-[1.15] text-[color:var(--paper)]">Um processo de engenharia patrimonial, não uma venda de produto.</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-x-10 gap-y-14">
+      <div class="reveal flex gap-6">
+        <span class="num-mark text-[3.2rem] leading-none">01</span>
+        <div class="pt-2">
+          <h3 class="font-display text-[1.2rem] text-[color:var(--paper)] mb-2">Diagnóstico patrimonial</h3>
+          <p class="text-[14.5px] leading-[1.75] text-[color:var(--paper)]/70">Mapeamento completo do patrimônio, fluxo de caixa e objetivos da família — o ponto de partida de qualquer alocação séria.</p>
+        </div>
+      </div>
+      <div class="reveal flex gap-6" style="transition-delay:.08s">
+        <span class="num-mark text-[3.2rem] leading-none">02</span>
+        <div class="pt-2">
+          <h3 class="font-display text-[1.2rem] text-[color:var(--paper)] mb-2">Modelagem de risco</h3>
+          <p class="text-[14.5px] leading-[1.75] text-[color:var(--paper)]/70">Aplicação de modelos quantitativos de alocação de risco, calibrados ao perfil, horizonte e tolerância de cada família.</p>
+        </div>
+      </div>
+      <div class="reveal flex gap-6" style="transition-delay:.16s">
+        <span class="num-mark text-[3.2rem] leading-none">03</span>
+        <div class="pt-2">
+          <h3 class="font-display text-[1.2rem] text-[color:var(--paper)] mb-2">Arquitetura de alocação</h3>
+          <p class="text-[14.5px] leading-[1.75] text-[color:var(--paper)]/70">Construção da carteira ótima entre classes de ativos — sem viés comercial, sem produto empurrado por prateleira de banco.</p>
+        </div>
+      </div>
+      <div class="reveal flex gap-6" style="transition-delay:.24s">
+        <span class="num-mark text-[3.2rem] leading-none">04</span>
+        <div class="pt-2">
+          <h3 class="font-display text-[1.2rem] text-[color:var(--paper)] mb-2">Governança contínua</h3>
+          <p class="text-[14.5px] leading-[1.75] text-[color:var(--paper)]/70">Acompanhamento, rebalanceamento e prestação de contas permanentes — como um CIO dedicado exclusivamente à sua família.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section id="especialidades" class="relative py-24 md:py-32" style="background:var(--emerald-deep);">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+    <div class="reveal max-w-2xl mb-16">
+      <p class="font-caps text-[11px] text-[color:var(--copper)] mb-4">Especialidades</p>
+      <h2 class="font-display italic text-[1.9rem] md:text-[2.6rem] leading-[1.15] text-[color:var(--paper)]">Nove frentes de alocação, uma única estratégia.</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="reveal card-elevated rounded-md p-6"><p class="font-mono text-[11px] text-[color:var(--copper)] mb-3">01</p><p class="font-display text-[1.05rem] text-[color:var(--paper)]">Renda Variável</p></div>
+      <div class="reveal card-elevated rounded-md p-6" style="transition-delay:.04s"><p class="font-mono text-[11px] text-[color:var(--copper)] mb-3">02</p><p class="font-display text-[1.05rem] text-[color:var(--paper)]">Multimercado</p></div>
+      <div class="reveal card-elevated rounded-md p-6" style="transition-delay:.08s"><p class="font-mono text-[11px] text-[color:var(--copper)] mb-3">03</p><p class="font-display text-[1.05rem] text-[color:var(--paper)]">Renda Fixa</p></div>
+      <div class="reveal card-elevated rounded-md p-6" style="transition-delay:.12s"><p class="font-mono text-[11px] text-[color:var(--copper)] mb-3">04</p><p class="font-display text-[1.05rem] text-[color:var(--paper)]">Imobiliário</p></div>
+      <div class="reveal card-elevated rounded-md p-6" style="transition-delay:.16s"><p class="font-mono text-[11px] text-[color:var(--copper)] mb-3">05</p><p class="font-display text-[1.05rem] text-[color:var(--paper)]">Private Equity</p></div>
+      <div class="reveal card-elevated rounded-md p-6" style="transition-delay:.2s"><p class="font-mono text-[11px] text-[color:var(--copper)] mb-3">06</p><p class="font-display text-[1.05rem] text-[color:var(--paper)]">Previdência</p></div>
+      <div class="reveal card-elevated rounded-md p-6" style="transition-delay:.24s"><p class="font-mono text-[11px] text-[color:var(--copper)] mb-3">07</p><p class="font-display text-[1.05rem] text-[color:var(--paper)]">Crédito Privado</p></div>
+      <div class="reveal card-elevated rounded-md p-6" style="transition-delay:.28s"><p class="font-mono text-[11px] text-[color:var(--copper)] mb-3">08</p><p class="font-display text-[1.05rem] text-[color:var(--paper)]">Internacional / Offshore</p></div>
+      <div class="reveal card-elevated rounded-md p-6" style="transition-delay:.32s"><p class="font-mono text-[11px] text-[color:var(--copper)] mb-3">09</p><p class="font-display text-[1.05rem] text-[color:var(--paper)]">Câmbio &amp; Hedge</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAL -->
+<section id="diferencial" class="relative py-24 md:py-32">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+    <div class="reveal max-w-2xl mb-16">
+      <p class="font-caps text-[11px] text-[color:var(--copper)] mb-4">Diferencial</p>
+      <h2 class="font-display italic text-[1.9rem] md:text-[2.6rem] leading-[1.15] text-[color:var(--paper)]">Isenção não é discurso. É estrutura de remuneração.</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="reveal card-elevated rounded-md p-9" style="opacity:.7;">
+        <p class="font-caps text-[11px] text-[color:var(--paper)]/50 mb-6">Modelo Tradicional</p>
+        <ul class="space-y-4 text-[14.5px] leading-[1.7] text-[color:var(--paper)]/60">
+          <li class="flex gap-3"><span class="font-mono">—</span> Remunerado por comissão de produto</li>
+          <li class="flex gap-3"><span class="font-mono">—</span> Prateleira limitada às ofertas da instituição</li>
+          <li class="flex gap-3"><span class="font-mono">—</span> Interesse do vendedor pode divergir do cliente</li>
+          <li class="flex gap-3"><span class="font-mono">—</span> Alocação por relacionamento comercial</li>
+        </ul>
+      </div>
+      <div class="reveal card-paper rounded-md p-9" style="transition-delay:.1s; border:1px solid rgba(217,142,74,.4);">
+        <p class="font-caps text-[11px]" style="color:var(--copper-deep);">Daniel Bittencourt Wealth</p>
+        <ul class="mt-6 space-y-4 text-[14.5px] leading-[1.7]" style="color:var(--ink);">
+          <li class="flex gap-3"><span class="font-mono" style="color:var(--copper-deep);">＋</span> 100% fee-based — sem comissão de produto</li>
+          <li class="flex gap-3"><span class="font-mono" style="color:var(--copper-deep);">＋</span> Modelos quantitativos institucionais de alocação de risco</li>
+          <li class="flex gap-3"><span class="font-mono" style="color:var(--copper-deep);">＋</span> Atuação como CIO exclusivo da família</li>
+          <li class="flex gap-3"><span class="font-mono" style="color:var(--copper-deep);">＋</span> Planejamento sob medida, não produto padronizado</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERFIL -->
+<section id="perfil" class="relative py-20 md:py-24" style="background:var(--emerald-deep);">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 grid md:grid-cols-[1fr_auto] gap-10 items-center">
+    <div class="reveal max-w-xl">
+      <p class="font-caps text-[11px] text-[color:var(--copper)] mb-4">Para quem</p>
+      <p class="font-display italic text-[1.4rem] md:text-[1.7rem] leading-[1.4] text-[color:var(--paper)]">
+        Famílias de alta renda, empresários e profissionais liberais que priorizam governança patrimonial, isenção e otimização tributária na preservação e sucessão de bens.
+      </p>
+    </div>
+    <div class="reveal text-left md:text-right" style="transition-delay:.12s">
+      <p class="font-mono text-[11px] text-[color:var(--paper)]/45 mb-1">Patrimônio investível a partir de</p>
+      <p class="font-display text-[2.2rem] text-[color:var(--paper)]">R$ 500 mil</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="relative py-24 md:py-32">
+  <div class="max-w-2xl mx-auto px-6 md:px-10 flex flex-col items-center text-center">
+    <div class="reveal">
+      <svg width="52" height="52" viewBox="0 0 160 160" aria-hidden="true" class="mx-auto mb-8">
+        <path fill="none" stroke="var(--copper)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M 80,25 L 125,50 L 125,105 L 80,130 L 35,105 L 35,50 Z" />
+        <path fill="none" stroke="var(--paper)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M 62,52 L 62,104 M 62,52 L 78,52 C 92,52 92,104 78,104 L 62,104" opacity=".85"/>
+        <path fill="none" stroke="var(--paper)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M 78,52 L 88,52 C 98,52 98,78 88,78 L 62,78 M 88,78 C 100,78 100,104 88,104 L 78,104" opacity=".85"/>
+      </svg>
+      <p class="font-caps text-[11px] text-[color:var(--copper)] mb-4">Sobre</p>
+      <h2 class="font-display italic text-[1.9rem] md:text-[2.5rem] leading-[1.18] text-[color:var(--paper)] mb-7">Daniel Bittencourt Silva</h2>
+      <p class="text-[15px] leading-[1.8] text-[color:var(--paper)]/75">
+        Mestre e Certified Financial Planner, Daniel constrói sua prática sobre um princípio simples: um consultor patrimonial só é verdadeiramente independente quando não recebe comissão por indicar produto. É essa isenção — combinada a expertise quantitativo e fundamentação técnica — que sustenta sua missão: entregar arquitetura patrimonial de alto nível e transformar a complexidade do mercado em segurança e crescimento sustentável para famílias que já construíram patrimônio e agora precisam protegê-lo.
+      </p>
+      <blockquote class="mt-8 font-display italic text-[1.15rem] leading-[1.6] text-[color:var(--paper)]/90">
+        “Meu compromisso não é vender produto. É proteger e fazer crescer o que a sua família levou uma vida para construir.”
+      </blockquote>
+      <p class="mt-6 font-caps text-[10px] text-[color:var(--paper)]/40">MSc, CFP®</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="relative py-24 md:py-32" style="background:var(--emerald-deep);">
+  <div class="max-w-4xl mx-auto px-6 md:px-10 text-center">
+    <p class="reveal font-caps text-[11px] text-[color:var(--copper)] mb-5">Contato</p>
+    <h2 class="reveal font-display italic text-[2rem] md:text-[2.8rem] leading-[1.15] text-[color:var(--paper)] mb-8" style="transition-delay:.06s">
+      Uma conversa reservada sobre a governança do seu patrimônio.
+    </h2>
+    <p class="reveal text-[15px] leading-[1.75] text-[color:var(--paper)]/70 max-w-xl mx-auto mb-10" style="transition-delay:.1s">
+      Sem compromisso, sem produto para vender. Apenas um diagnóstico honesto sobre onde sua família está e onde poderia estar.
+    </p>
+    <div class="reveal flex flex-wrap items-center justify-center gap-4" style="transition-delay:.16s">
+      <a href="https://wa.me/5511981855977" target="_blank" rel="noopener" class="btn-primary inline-flex items-center px-8 py-4 rounded-sm font-caps text-[11px]">Falar no WhatsApp</a>
+      <a href="mailto:danibitt59@gmail.com" class="btn-ghost inline-flex items-center px-8 py-4 rounded-sm font-caps text-[11px]">danibitt59@gmail.com</a>
+    </div>
+    <p class="reveal font-mono text-[12px] text-[color:var(--paper)]/40 mt-8" style="transition-delay:.2s">(11) 98185-5977</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative border-t" style="border-color:var(--mist);">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 py-10 flex flex-col md:flex-row items-center justify-between gap-5">
+    <img src="logo.svg" alt="Daniel Bittencourt Wealth" class="h-7 w-auto" style="filter: brightness(0) saturate(100%) invert(93%) sepia(9%) saturate(422%) hue-rotate(6deg) brightness(96%) contrast(92%); opacity:.7;">
+    <p class="font-mono text-[11px] text-[color:var(--paper)]/40 text-center">Consultoria de investimentos fee-based · Isenção, Rigor Técnico, Transparência, Sigilo</p>
+    <p class="font-mono text-[11px] text-[color:var(--paper)]/30">© 2026 Daniel Bittencourt Wealth</p>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold:.2 });
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const header = document.querySelector('header');
+  window.addEventListener('scroll', ()=>{
+    if(window.scrollY > 40){ header.style.background = 'rgba(7,54,42,.92)'; }
+    else{ header.style.background = 'rgba(7,54,42,.72)'; }
+  });
+
+  (function beamsBackground(){
+    const canvas = document.getElementById('beams-canvas');
+    if(!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const section = canvas.closest('section');
+    const TOTAL_BEAMS = 22;
+    let beams = [];
+    let rafId = null;
+
+    function rand(min, max){ return min + Math.random() * (max - min); }
+
+    function createBeam(w, h){
+      const warm = Math.random() < 0.2;
+      return {
+        x: rand(-w * 0.25, w * 1.25),
+        y: rand(-h * 0.25, h * 1.25),
+        width: rand(40, 110),
+        length: h * 2.4,
+        angle: rand(-38, -24),
+        speed: rand(0.35, 0.85),
+        opacity: rand(0.12, 0.24),
+        hue: warm ? rand(28, 42) : rand(150, 172),
+        sat: warm ? rand(65, 80) : rand(45, 62),
+        light: warm ? rand(54, 64) : rand(44, 56),
+        pulse: rand(0, Math.PI * 2),
+        pulseSpeed: rand(0.012, 0.03),
+      };
+    }
+
+    function resetBeam(beam, index, w, h){
+      const column = index % 4;
+      const spacing = w / 4;
+      beam.y = h + 120;
+      beam.x = column * spacing + spacing / 2 + rand(-spacing * 0.3, spacing * 0.3);
+      beam.width = rand(60, 120);
+      beam.speed = rand(0.3, 0.65);
+      return beam;
+    }
+
+    function drawBeam(beam){
+      ctx.save();
+      ctx.translate(beam.x, beam.y);
+      ctx.rotate((beam.angle * Math.PI) / 180);
+
+      const p = beam.opacity * (0.75 + Math.sin(beam.pulse) * 0.25);
+      const gradient = ctx.createLinearGradient(0, 0, 0, beam.length);
+      gradient.addColorStop(0, `hsla(${beam.hue}, ${beam.sat}%, ${beam.light}%, 0)`);
+      gradient.addColorStop(0.12, `hsla(${beam.hue}, ${beam.sat}%, ${beam.light}%, ${p * 0.5})`);
+      gradient.addColorStop(0.42, `hsla(${beam.hue}, ${beam.sat}%, ${beam.light}%, ${p})`);
+      gradient.addColorStop(0.62, `hsla(${beam.hue}, ${beam.sat}%, ${beam.light}%, ${p})`);
+      gradient.addColorStop(0.9, `hsla(${beam.hue}, ${beam.sat}%, ${beam.light}%, ${p * 0.4})`);
+      gradient.addColorStop(1, `hsla(${beam.hue}, ${beam.sat}%, ${beam.light}%, 0)`);
+
+      ctx.fillStyle = gradient;
+      ctx.fillRect(-beam.width / 2, 0, beam.width, beam.length);
+      ctx.restore();
+    }
+
+    function resize(){
+      const rect = section.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      canvas.style.width = rect.width + 'px';
+      canvas.style.height = rect.height + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      beams = Array.from({ length: TOTAL_BEAMS }, () => createBeam(rect.width, rect.height));
+    }
+
+    function animate(){
+      const rect = section.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      ctx.filter = 'blur(26px)';
+      beams.forEach((beam, i) => {
+        beam.y -= beam.speed;
+        beam.pulse += beam.pulseSpeed;
+        if(beam.y + beam.length < -100){ resetBeam(beam, i, rect.width, rect.height); }
+        drawBeam(beam);
+      });
+      rafId = requestAnimationFrame(animate);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    rafId = requestAnimationFrame(animate);
+  })();
+</script>
+
+</body>
+</html>
